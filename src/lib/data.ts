@@ -103,6 +103,108 @@ export const products: Product[] = [
       "Premium laces and hardware details"
     ],
     featured: true
+  },
+  {
+    id: "prod-city-trail",
+    name: "City Trail Runner",
+    slug: "city-trail-runner",
+    price: 175,
+    thumbnail:
+      "https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/1124463/pexels-photo-1124463.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/1124464/pexels-photo-1124464.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    ],
+    badge: "Performance",
+    colors: ["#111827", "#e5e7eb", "#f97316"],
+    sizes: ["US 7", "US 8", "US 9", "US 10", "US 12"],
+    categoryId: "cat-performance",
+    description:
+      "Versatile runner built to handle both city streets and weekend trails with ease.",
+    highlights: [
+      "Durable mixed‑terrain outsole",
+      "Reinforced toe cap for added protection",
+      "Cushioned heel pod for long‑distance comfort",
+      "Moisture‑wicking inner lining"
+    ],
+    bestseller: false,
+    featured: false
+  },
+  {
+    id: "prod-lounge-slip",
+    name: "Lounge Slip-On",
+    slug: "lounge-slip-on",
+    price: 140,
+    thumbnail:
+      "https://images.pexels.com/photos/845413/pexels-photo-845413.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/2529147/pexels-photo-2529147.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/1336873/pexels-photo-1336873.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    ],
+    badge: "Everyday",
+    colors: ["#f3f4f6", "#111827"],
+    sizes: ["US 5", "US 6", "US 7", "US 8", "US 9", "US 10"],
+    categoryId: "cat-lifestyle",
+    description:
+      "Minimal slip‑on silhouette with soft cushioning for effortless, everyday wear.",
+    highlights: [
+      "Soft foam midsole for cloud‑like comfort",
+      "Elastic gussets for easy on and off",
+      "Breathable canvas upper",
+      "Low‑profile rubber outsole"
+    ],
+    bestseller: true
+  },
+  {
+    id: "prod-noir-high",
+    name: "Noir High Limited",
+    slug: "noir-high-limited",
+    price: 310,
+    thumbnail:
+      "https://images.pexels.com/photos/2129979/pexels-photo-2129979.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/2529146/pexels-photo-2529146.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/1595156/pexels-photo-1595156.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    ],
+    badge: "Drop",
+    colors: ["#020617", "#1f2937", "#facc15"],
+    sizes: ["US 7", "US 8", "US 9", "US 10", "US 11"],
+    categoryId: "cat-limited",
+    description:
+      "High‑cut collector piece with monochrome leather panels and subtle gold accents.",
+    highlights: [
+      "Full‑grain leather upper with tonal stitching",
+      "Padded collar for ankle support",
+      "Custom numbered tongue tag",
+      "Limited production run"
+    ],
+    bestseller: true,
+    featured: true
+  },
+  {
+    id: "prod-orbit-trainer",
+    name: "Orbit Studio Trainer",
+    slug: "orbit-studio-trainer",
+    price: 205,
+    thumbnail:
+      "https://images.pexels.com/photos/2529151/pexels-photo-2529151.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/849835/pexels-photo-849835.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/1598504/pexels-photo-1598504.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    ],
+    badge: "Studio",
+    colors: ["#f9fafb", "#111827", "#0ea5e9"],
+    sizes: ["US 6", "US 7", "US 8", "US 9", "US 10", "US 11"],
+    categoryId: "cat-performance",
+    description:
+      "Studio‑ready trainer with a sleek profile, perfect for classes, rehearsal and casual wear.",
+    highlights: [
+      "Supportive midfoot band for lockdown feel",
+      "Flexible outsole for natural movement",
+      "Subtle reflective hits for night sessions",
+      "Soft collar foam that hugs the ankle"
+    ],
+    bestseller: false
   }
 ];
 

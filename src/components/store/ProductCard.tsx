@@ -4,12 +4,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { Product } from "@/lib/data";
+import { useCart } from "@/context/CartContext";
+import { useState } from "react";
 
 type Props = {
   product: Product;
 };
 
 export function ProductCard({ product }: Props) {
+  const { addToCart } = useCart();
+  const [isAdding, setIsAdding] = useState(false);
+
+  const handleAdd = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsAdding(true);
+    addToCart(product);
+    setTimeout(() => setIsAdding(false), 250);
+  };
+
   return (
     <motion.article
       whileHover={{ y: -6, scale: 1.01 }}
@@ -59,6 +72,21 @@ export function ProductCard({ product }: Props) {
           </div>
         </div>
       </Link>
+
+      <div className="border-t border-white/5 bg-neutral-900/60 px-4 py-3">
+        <button
+          type="button"
+          onClick={handleAdd}
+          disabled={isAdding}
+          className={`inline-flex w-full items-center justify-center rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition ${
+            isAdding
+              ? "cursor-not-allowed bg-neutral-500 text-neutral-200"
+              : "bg-white text-black hover:bg-neutral-100"
+          }`}
+        >
+          {isAdding ? "Adding..." : "Add to cart"}
+        </button>
+      </div>
     </motion.article>
   );
 }

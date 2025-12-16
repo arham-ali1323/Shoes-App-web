@@ -1,3 +1,6 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { ProductCard } from "@/components/store/ProductCard";
 import { categories, products } from "@/lib/data";
@@ -5,6 +8,16 @@ import { categories, products } from "@/lib/data";
 export const dynamic = "force-static";
 
 export default function ShopPage() {
+  const [activeCategoryId, setActiveCategoryId] = useState<string | "all">("all");
+
+  const filteredProducts = useMemo(
+    () =>
+      activeCategoryId === "all"
+        ? products
+        : products.filter((product) => product.categoryId === activeCategoryId),
+    [activeCategoryId]
+  );
+
   return (
     <MainLayout>
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
@@ -21,20 +34,38 @@ export default function ShopPage() {
               edition streetwear icons.
             </p>
           </div>
-          <div className="flex gap-2 text-xs">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-neutral-200 hover:bg-white/10"
-              >
-                {cat.name}
-              </button>
-            ))}
-          </div>
+          <nav className="flex flex-wrap gap-2 text-xs">
+            <button
+              onClick={() => setActiveCategoryId("all")}
+              className={`rounded-full border px-3 py-1 ${
+                activeCategoryId === "all"
+                  ? "border-white bg-white text-black"
+                  : "border-white/10 bg-white/5 text-neutral-200 hover:bg-white/10"
+              }`}
+            >
+              All
+            </button>
+            {categories.map((cat) => {
+              const isActive = activeCategoryId === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategoryId(cat.id)}
+                  className={`rounded-full border px-3 py-1 ${
+                    isActive
+                      ? "border-white bg-white text-black"
+                      : "border-white/10 bg-white/5 text-neutral-200 hover:bg-white/10"
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              );
+            })}
+          </nav>
         </header>
 
         <section className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
+          {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </section>

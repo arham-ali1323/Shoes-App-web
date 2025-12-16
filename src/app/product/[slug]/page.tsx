@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MainLayout } from "@/components/layout/MainLayout";
+import { ProductDetailActions } from "@/components/store/ProductDetailActions";
 import { getProductBySlug, products } from "@/lib/data";
 
 type Props = {
@@ -64,37 +65,7 @@ export default function ProductDetailPage({ params }: Props) {
               </p>
             </div>
 
-            <div className="space-y-4">
-              <div>
-                <p className="text-xs font-medium text-neutral-200">Color</p>
-                <div className="mt-2 flex gap-2">
-                  {product.colors.map((color) => (
-                    <button
-                      key={color}
-                      className="h-7 w-7 rounded-full border border-white/40"
-                      style={{ backgroundColor: color }}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs font-medium text-neutral-200">Size</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {product.sizes.map((size) => (
-                    <button
-                      key={size}
-                      className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-neutral-100 hover:bg-white/10"
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <button className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-black shadow-lg shadow-brand-500/40 hover:bg-neutral-100">
-              Add to cart
-            </button>
+            <ProductDetailActions product={product} />
 
             <div>
               <p className="text-xs font-medium text-neutral-200">Highlights</p>
